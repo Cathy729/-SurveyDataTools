@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SurveyDataTool.App", "SurveyDataTool.App\SurveyDataTool.App.csproj", "{2794D254-9073-4A7C-9E48-7FD251F1C938}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SurveyDataTool.Core", "SurveyDataTool.Core\SurveyDataTool.Core.csproj", "{FB0AE230-F189-44BE-959C-481ABFEEA63F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SurveyDataTool.IO", "SurveyDataTool.IO\SurveyDataTool.IO.csproj", "{0DB58975-3E28-4886-87EF-5F2110A17A85}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2794D254-9073-4A7C-9E48-7FD251F1C938}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2794D254-9073-4A7C-9E48-7FD251F1C938}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2794D254-9073-4A7C-9E48-7FD251F1C938}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2794D254-9073-4A7C-9E48-7FD251F1C938}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FB0AE230-F189-44BE-959C-481ABFEEA63F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB0AE230-F189-44BE-959C-481ABFEEA63F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB0AE230-F189-44BE-959C-481ABFEEA63F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB0AE230-F189-44BE-959C-481ABFEEA63F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DB58975-3E28-4886-87EF-5F2110A17A85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DB58975-3E28-4886-87EF-5F2110A17A85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DB58975-3E28-4886-87EF-5F2110A17A85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DB58975-3E28-4886-87EF-5F2110A17A85}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DC004B5D-5439-416B-8D6A-D71F6C4D58A7}
+	EndGlobalSection
+EndGlobal

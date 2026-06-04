@@ -10,4 +10,8 @@
     <ProjectReference Include="..\SurveyDataTool.Core\SurveyDataTool.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Leveling\" />
+  </ItemGroup>
+
 </Project>

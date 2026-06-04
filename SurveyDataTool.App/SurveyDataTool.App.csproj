@@ -11,6 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="..\SurveyDataTool.Core\SurveyDataTool.Core.csproj" />
     <ProjectReference Include="..\SurveyDataTool.IO\SurveyDataTool.IO.csproj" />
+    <ProjectReference Include="..\TestTraverse\TestTraverse.csproj" />
   </ItemGroup>
 
 </Project>

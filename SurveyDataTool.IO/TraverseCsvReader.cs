@@ -9,30 +9,33 @@ namespace SurveyDataTool.IO
     public static class TraverseCsvReader
     {
         /// <summary>
-        /// 读取导线边文件 (traverse.csv)
-        /// 列名: edge_id, from, to, length_m, turnR_deg
+        /// 读取导线数据文件（单文件，边数据+控制点合一）
+        /// 列名: edge_id, from, to, length_m, angle_deg, start_x, start_y, start_azimuth
         /// </summary>
-        public static (List<TraverseEdge> edges, List<string> errors) ReadEdges(string filePath)
+        public static (List<TraverseEdge> edges, double startX, double startY, double startAzimuth, List<string> errors)
+            ReadTraverseData(string filePath)
         {
             var edges = new List<TraverseEdge>();
             var errors = new List<string>();
+            double startX = 0, startY = 0, startAzimuth = 0;
 
             if (!File.Exists(filePath))
             {
                 errors.Add($"文件不存在: {filePath}");
-                return (edges, errors);
+                return (edges, startX, startY, startAzimuth, errors);
             }
 
             var lines = File.ReadAllLines(filePath);
             if (lines.Length < 2)
             {
                 errors.Add("文件无数据");
-                return (edges, errors);
+                return (edges, startX, startY, startAzimuth, errors);
             }
 
             // 解析表头
             var header = lines[0].Split(',');
             int idxEdgeId = -1, idxFrom = -1, idxTo = -1, idxLength = -1, idxAngle = -1;
+            int idxStartX = -1, idxStartY = -1, idxStartAzimuth = -1;
 
             for (int i = 0; i < header.Length; i++)
             {
@@ -41,7 +44,10 @@ namespace SurveyDataTool.IO
                 else if (col == "from") idxFrom = i;
                 else if (col == "to") idxTo = i;
                 else if (col == "length_m") idxLength = i;
-                else if (col == "turnr_deg") idxAngle = i;
+                else if (col == "angle_deg") idxAngle = i;
+                else if (col == "start_x") idxStartX = i;
+                else if (col == "start_y") idxStartY = i;
+                else if (col == "start_azimuth") idxStartAzimuth = i;
             }
 
             // 检查必需列
@@ -49,10 +55,19 @@ namespace SurveyDataTool.IO
             if (idxFrom == -1) errors.Add("缺少必需列: from");
             if (idxTo == -1) errors.Add("缺少必需列: to");
             if (idxLength == -1) errors.Add("缺少必需列: length_m");
-            if (idxAngle == -1) errors.Add("缺少必需列: turnR_deg");
-            if (errors.Any()) return (edges, errors);
+            if (idxAngle == -1) errors.Add("缺少必需列: angle_deg");
+            if (errors.Any()) return (edges, startX, startY, startAzimuth, errors);
 
-            // 读取数据行
+            // 读取第一行数据（获取控制点）
+            var firstParts = lines[1].Split(',');
+            if (idxStartX != -1 && firstParts.Length > idxStartX && double.TryParse(firstParts[idxStartX], out double sx))
+                startX = sx;
+            if (idxStartY != -1 && firstParts.Length > idxStartY && double.TryParse(firstParts[idxStartY], out double sy))
+                startY = sy;
+            if (idxStartAzimuth != -1 && firstParts.Length > idxStartAzimuth && double.TryParse(firstParts[idxStartAzimuth], out double sa))
+                startAzimuth = sa;
+
+            // 读取所有数据行（作为边）
             for (int row = 1; row < lines.Length; row++)
             {
                 if (string.IsNullOrWhiteSpace(lines[row])) continue;
@@ -97,11 +112,23 @@ namespace SurveyDataTool.IO
                 }
             }
 
+            return (edges, startX, startY, startAzimuth, errors);
+        }
+
+        // ========== 以下为兼容旧代码的方法（如果还有其他地方在用） ==========
+
+        /// <summary>
+        /// 读取导线边文件 (traverse.csv) - 兼容旧版本
+        /// 列名: edge_id, from, to, length_m, angle_deg
+        /// </summary>
+        public static (List<TraverseEdge> edges, List<string> errors) ReadEdges(string filePath)
+        {
+            var (edges, _, _, _, errors) = ReadTraverseData(filePath);
             return (edges, errors);
         }
 
         /// <summary>
-        /// 读取控制点文件 (traverse_control.csv)
+        /// 读取控制点文件 (traverse_control.csv) - 兼容旧版本
         /// 列名: key, value
         /// </summary>
         public static (double startX, double startY, double startAzimuth, List<string> errors) ReadControl(string filePath)

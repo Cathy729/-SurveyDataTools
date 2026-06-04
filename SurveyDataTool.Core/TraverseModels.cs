@@ -27,6 +27,7 @@ namespace SurveyDataTool.Core
         public double RelativeClosure { get; set; }
         public bool AnglePass { get; set; }
         public bool PositionPass { get; set; }
+        public bool IsPass => AnglePass && PositionPass;
         public List<PointResult> PointResults { get; set; } = new List<PointResult>();  // 初始化为空列表
         public List<string> Warnings { get; set; } = new List<string>();                // 初始化为空列表
     }

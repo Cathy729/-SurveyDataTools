@@ -1,5 +1,7 @@
 ﻿using SurveyDataTool.Core;
 using SurveyDataTool.IO;
+using SurveyDataTool.App;
+using SurveyDataTool.IO.Leveling;
 using static System.Windows.Forms.AxHost;
 
 namespace SurveyDataTool.App
@@ -13,6 +15,9 @@ namespace SurveyDataTool.App
         public MainForm()
         {
             InitializeComponent();
+            LevelingTabControl levelingControl = new LevelingTabControl();
+            levelingControl.Dock = DockStyle.Fill;
+            tabPage1.Controls.Add(levelingControl);
         }
 
         private void button1_Click(object sender, EventArgs e)

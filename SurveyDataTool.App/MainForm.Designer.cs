@@ -61,20 +61,23 @@
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
             tabControl1.Location = new Point(0, 0);
+            tabControl1.Margin = new Padding(2);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
             tabControl1.Size = new Size(801, 869);
             tabControl1.TabIndex = 0;
             // 
             // tabPage1
-            // 
-            tabPage1.Location = new Point(4, 33);
+            //
+            tabPage1.Location = new Point(4, 29);
+            tabPage1.Margin = new Padding(2);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
             tabPage1.Size = new Size(793, 832);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "水准测量";
             tabPage1.UseVisualStyleBackColor = true;
+     
             // 
             // tabPage2
             // 
@@ -272,10 +275,11 @@
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(11F, 24F);
+            AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 867);
             Controls.Add(tabControl1);
+            Margin = new Padding(2);
             Name = "MainForm";
             Text = "SurveyDataTool";
             tabControl1.ResumeLayout(false);
@@ -284,9 +288,12 @@
             ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
+
         }
 
         #endregion
+
+
 
         private TabControl tabControl1;
         private TabPage tabPage1;

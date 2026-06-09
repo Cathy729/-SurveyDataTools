@@ -32,6 +32,8 @@
             lblIsPass = new Label();
             lblRawData = new Label();
             lblResult = new Label();
+            panel1 = new Panel();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvRawLeveling).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvResultLeveling).BeginInit();
             SuspendLayout();
@@ -53,7 +55,6 @@
             cmbSampleLeveling.Name = "cmbSampleLeveling";
             cmbSampleLeveling.Size = new Size(120, 28);
             cmbSampleLeveling.TabIndex = 1;
-            cmbSampleLeveling.SelectedIndexChanged += cmbSampleLeveling_SelectedIndexChanged;
             // 
             // btnCalculateLeveling
             // 
@@ -67,7 +68,6 @@
             // 
             // dgvRawLeveling
             // 
-            dgvRawLeveling.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dgvRawLeveling.ColumnHeadersHeight = 29;
             dgvRawLeveling.Location = new Point(12, 84);
             dgvRawLeveling.Name = "dgvRawLeveling";
@@ -80,34 +80,34 @@
             cmbRouteType.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbRouteType.Location = new Point(80, 263);
             cmbRouteType.Name = "cmbRouteType";
-            cmbRouteType.Size = new Size(100, 28);
+            cmbRouteType.Size = new Size(264, 28);
             cmbRouteType.TabIndex = 8;
             // 
             // cmbCorrectionMode
             // 
             cmbCorrectionMode.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbCorrectionMode.Location = new Point(268, 263);
+            cmbCorrectionMode.Location = new Point(496, 267);
             cmbCorrectionMode.Name = "cmbCorrectionMode";
-            cmbCorrectionMode.Size = new Size(100, 28);
+            cmbCorrectionMode.Size = new Size(206, 28);
             cmbCorrectionMode.TabIndex = 10;
             // 
             // txtClosureError
             // 
             txtClosureError.Location = new Point(80, 308);
             txtClosureError.Name = "txtClosureError";
-            txtClosureError.Size = new Size(100, 27);
+            txtClosureError.Size = new Size(264, 27);
             txtClosureError.TabIndex = 12;
             // 
             // txtIsPass
             // 
-            txtIsPass.Location = new Point(268, 308);
+            txtIsPass.Location = new Point(496, 311);
             txtIsPass.Name = "txtIsPass";
-            txtIsPass.Size = new Size(100, 27);
+            txtIsPass.Size = new Size(206, 27);
             txtIsPass.TabIndex = 14;
             // 
             // dgvResultLeveling
             // 
-            dgvResultLeveling.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvResultLeveling.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             dgvResultLeveling.ColumnHeadersHeight = 29;
             dgvResultLeveling.Location = new Point(12, 379);
             dgvResultLeveling.Name = "dgvResultLeveling";
@@ -147,7 +147,7 @@
             // lblCorrectionMode
             // 
             lblCorrectionMode.AutoSize = true;
-            lblCorrectionMode.Location = new Point(200, 267);
+            lblCorrectionMode.Location = new Point(402, 275);
             lblCorrectionMode.Name = "lblCorrectionMode";
             lblCorrectionMode.Size = new Size(69, 20);
             lblCorrectionMode.TabIndex = 9;
@@ -165,7 +165,7 @@
             // lblIsPass
             // 
             lblIsPass.AutoSize = true;
-            lblIsPass.Location = new Point(200, 311);
+            lblIsPass.Location = new Point(402, 318);
             lblIsPass.Name = "lblIsPass";
             lblIsPass.Size = new Size(69, 20);
             lblIsPass.TabIndex = 13;
@@ -189,10 +189,29 @@
             lblResult.TabIndex = 15;
             lblResult.Text = "计算结果";
             // 
+            // panel1
+            // 
+            panel1.Location = new Point(714, 78);
+            panel1.Margin = new Padding(2);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(423, 542);
+            panel1.TabIndex = 22;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(714, 41);
+            label1.Name = "label1";
+            label1.Size = new Size(54, 20);
+            label1.TabIndex = 23;
+            label1.Text = "导线图";
+            // 
             // LevelingTabControl
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(label1);
+            Controls.Add(panel1);
             Controls.Add(dgvResultLeveling);
             Controls.Add(lblResult);
             Controls.Add(txtIsPass);
@@ -211,13 +230,12 @@
             Controls.Add(cmbSampleLeveling);
             Controls.Add(btnImportLeveling);
             Name = "LevelingTabControl";
-            Size = new Size(713, 622);
+            Size = new Size(1137, 622);
             ((System.ComponentModel.ISupportInitialize)dgvRawLeveling).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvResultLeveling).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
-
         // 控件声明
         private System.Windows.Forms.Button btnImportLeveling;
         private System.Windows.Forms.ComboBox cmbSampleLeveling;
@@ -230,11 +248,17 @@
         private System.Windows.Forms.ComboBox cmbCorrectionMode;
         private System.Windows.Forms.TextBox txtClosureError;
         private System.Windows.Forms.TextBox txtIsPass;
+        private TextBox txtStartH;
+        private TextBox txtEndH;
+        private Label lblStartH;
+        private Label lblEndH;
         private System.Windows.Forms.Label lblRouteType;
         private System.Windows.Forms.Label lblCorrectionMode;
         private System.Windows.Forms.Label lblClosureError;
         private System.Windows.Forms.Label lblIsPass;
         private System.Windows.Forms.Label lblRawData;
         private System.Windows.Forms.Label lblResult;
+        private Panel panel1;
+        private Label label1;
     }
 }

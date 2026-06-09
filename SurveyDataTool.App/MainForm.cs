@@ -1,4 +1,4 @@
-ï»¿using SurveyDataTool.Core;
+using SurveyDataTool.Core;
 using SurveyDataTool.IO;
 using SurveyDataTool.App;
 using SurveyDataTool.IO.Leveling;
@@ -24,8 +24,8 @@ namespace SurveyDataTool.App
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "CSVæ–‡ä»¶|*.csv";
-                ofd.Title = "é€‰æ‹©å¯¼çº¿æ•°æ®æ–‡ä»¶";
+                ofd.Filter = "CSVÎÄ¼ş|*.csv";
+                ofd.Title = "Ñ¡Ôñµ¼ÏßÊı¾İÎÄ¼ş";
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     var (edges, x, y, az, errors) = TraverseCsvReader.ReadTraverseData(ofd.FileName);
@@ -41,14 +41,14 @@ namespace SurveyDataTool.App
                     startY = y;
                     startAzimuth = az;
 
-                    // æ˜¾ç¤ºåŸå§‹æ•°æ®
+                    // ÏÔÊ¾Ô­Ê¼Êı¾İ
                     dataGridView1.DataSource = edges.Select(e => new
                     {
                         e.EdgeId,
                         e.From,
                         e.To,
-                        è¾¹é•¿ = e.Length,
-                        å³è§’ = e.Angle
+                        ±ß³¤ = e.Length,
+                        ÓÒ½Ç = e.Angle
                     }).ToList();
                 }
             }
@@ -58,7 +58,7 @@ namespace SurveyDataTool.App
         {
             if (currentEdges == null || currentEdges.Count == 0)
             {
-                MessageBox.Show("è¯·å…ˆå¯¼å…¥CSVæ–‡ä»¶", "æç¤º", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("ÇëÏÈµ¼ÈëCSVÎÄ¼ş", "ÌáÊ¾", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -66,30 +66,30 @@ namespace SurveyDataTool.App
             {
                 currentResult = TraverseService.Calculate(currentEdges, startX, startY, startAzimuth);
 
-                // æ˜¾ç¤ºè§’åº¦é—­åˆå·®
-                textBox1.Text = $"{currentResult.AngleClosureError:F2} ç§’";
-                textBox2.Text = currentResult.AnglePass ? "åˆæ ¼" : "ä¸åˆæ ¼";
+                // ÏÔÊ¾½Ç¶È±ÕºÏ²î
+                textBox1.Text = $"{currentResult.AngleClosureError:F2} Ãë";
+                textBox2.Text = currentResult.AnglePass ? "ºÏ¸ñ" : "²»ºÏ¸ñ";
 
-                // æ˜¾ç¤ºåæ ‡é—­åˆå·®
+                // ÏÔÊ¾×ø±ê±ÕºÏ²î
                 textBox3.Text = $"{currentResult.Fp:F4} m";
-                textBox4.Text = currentResult.PositionPass ? "åˆæ ¼" : "ä¸åˆæ ¼";
+                textBox4.Text = currentResult.PositionPass ? "ºÏ¸ñ" : "²»ºÏ¸ñ";
 
-                // æ˜¾ç¤ºç›¸å¯¹é—­åˆå·®
+                // ÏÔÊ¾Ïà¶Ô±ÕºÏ²î
                 double relative = currentResult.RelativeClosure;
-                textBox5.Text = relative > 0 ? $"1/{1 / relative:F0}" : "âˆ";
+                textBox5.Text = relative > 0 ? $"1/{1 / relative:F0}" : "¡Ş";
 
-                // æ˜¾ç¤ºæˆæœè¡¨
+                // ÏÔÊ¾³É¹û±í
                 dataGridView2.DataSource = currentResult.PointResults.Select(p => new
                 {
-                    ç‚¹å = p.PointName,
-                    Xåæ ‡ = p.X.ToString("F6"),
-                    Yåæ ‡ = p.Y.ToString("F6")
+                    µãÃû = p.PointName,
+                    X×ø±ê = p.X.ToString("F6"),
+                    Y×ø±ê = p.Y.ToString("F6")
                 }).ToList();
 
-                // æ˜¾ç¤ºè­¦å‘Š
+                // ÏÔÊ¾¾¯¸æ
                 if (currentResult.Warnings.Any())
                 {
-                    MessageBox.Show(string.Join("\n", currentResult.Warnings), "è­¦å‘Š", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(string.Join("\n", currentResult.Warnings), "¾¯¸æ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
                 else
                 {
@@ -97,7 +97,7 @@ namespace SurveyDataTool.App
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"è®¡ç®—å‡ºé”™: {ex.Message}", "é”™è¯¯", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"¼ÆËã³ö´í: {ex.Message}", "´íÎó", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             DrawTraverse();
         }
@@ -130,7 +130,7 @@ namespace SurveyDataTool.App
                 g.Clear(Color.White);
                 Pen penLine = new Pen(Color.Black, 3);
                 Brush brushPoint = new SolidBrush(Color.Red);
-                Font font = new Font("å®‹ä½“", 9);
+                Font font = new Font("ËÎÌå", 9);
 
                 for (int i = 0; i < points.Count - 1; i++)
                 {
@@ -160,23 +160,23 @@ namespace SurveyDataTool.App
         {
             if (currentResult == null)
             {
-                MessageBox.Show("è¯·å…ˆè®¡ç®—");
+                MessageBox.Show("ÇëÏÈ¼ÆËã");
                 return;
             }
 
             using (SaveFileDialog sfd = new SaveFileDialog())
             {
-                sfd.Filter = "CSVæ–‡ä»¶|*.csv";
-                sfd.FileName = "å¯¼çº¿æˆæœè¡¨.csv";
+                sfd.Filter = "CSVÎÄ¼ş|*.csv";
+                sfd.FileName = "µ¼Ïß³É¹û±í.csv";
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {
                     using (var sw = new StreamWriter(sfd.FileName))
                     {
-                        sw.WriteLine("ç‚¹å·,X(m),Y(m)");
+                        sw.WriteLine("µãºÅ,X(m),Y(m)");
                         foreach (var p in currentResult.PointResults)
                             sw.WriteLine($"{p.PointName},{p.X:F6},{p.Y:F6}");
                     }
-                    MessageBox.Show("å¯¼å‡ºæˆåŠŸ");
+                    MessageBox.Show("µ¼³ö³É¹¦");
                 }
             }
         }
@@ -185,28 +185,28 @@ namespace SurveyDataTool.App
         {
             if (currentResult == null)
             {
-                MessageBox.Show("è¯·å…ˆè®¡ç®—");
+                MessageBox.Show("ÇëÏÈ¼ÆËã");
                 return;
             }
 
             using (SaveFileDialog sfd = new SaveFileDialog())
             {
-                sfd.Filter = "æ–‡æœ¬æ–‡ä»¶|*.txt";
-                sfd.FileName = "å¯¼çº¿å¹³å·®æŠ¥å‘Š.txt";
+                sfd.Filter = "ÎÄ±¾ÎÄ¼ş|*.txt";
+                sfd.FileName = "µ¼ÏßÆ½²î±¨¸æ.txt";
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {
                     using (var sw = new StreamWriter(sfd.FileName))
                     {
-                        sw.WriteLine("å¯¼çº¿å¹³å·®æŠ¥å‘Š");
-                        sw.WriteLine($"ç”Ÿæˆæ—¶é—´: {DateTime.Now}");
-                        sw.WriteLine($"è§’åº¦é—­åˆå·®: {currentResult.AngleClosureError:F2}ç§’ {(currentResult.AnglePass ? "åˆæ ¼" : "ä¸åˆæ ¼")}");
-                        sw.WriteLine($"åæ ‡é—­åˆå·®: {currentResult.Fp:F6}m {(currentResult.PositionPass ? "åˆæ ¼" : "ä¸åˆæ ¼")}");
-                        sw.WriteLine($"ç›¸å¯¹é—­åˆå·®: {textBox5.Text}");
-                        sw.WriteLine("\nç‚¹åæ ‡æˆæœ:");
+                        sw.WriteLine("µ¼ÏßÆ½²î±¨¸æ");
+                        sw.WriteLine($"Éú³ÉÊ±¼ä: {DateTime.Now}");
+                        sw.WriteLine($"½Ç¶È±ÕºÏ²î: {currentResult.AngleClosureError:F2}Ãë {(currentResult.AnglePass ? "ºÏ¸ñ" : "²»ºÏ¸ñ")}");
+                        sw.WriteLine($"×ø±ê±ÕºÏ²î: {currentResult.Fp:F6}m {(currentResult.PositionPass ? "ºÏ¸ñ" : "²»ºÏ¸ñ")}");
+                        sw.WriteLine($"Ïà¶Ô±ÕºÏ²î: {textBox5.Text}");
+                        sw.WriteLine("\nµã×ø±ê³É¹û:");
                         foreach (var p in currentResult.PointResults)
                             sw.WriteLine($"{p.PointName}\t{p.X:F6}\t{p.Y:F6}");
                     }
-                    MessageBox.Show("å¯¼å‡ºæˆåŠŸ");
+                    MessageBox.Show("µ¼³ö³É¹¦");
                 }
             }
         }
@@ -230,8 +230,8 @@ namespace SurveyDataTool.App
                 e.EdgeId,
                 e.From,
                 e.To,
-                è¾¹é•¿ = e.Length,
-                å³è§’ = e.Angle
+                ±ß³¤ = e.Length,
+                ÓÒ½Ç = e.Angle
             }).ToList();
 
         }

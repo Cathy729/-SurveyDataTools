@@ -53,7 +53,7 @@ namespace SurveyDataTool.App
                 }
             }
         }
-       
+
         private void button2_Click(object sender, EventArgs e)
         {
             if (currentEdges == null || currentEdges.Count == 0)
@@ -99,6 +99,61 @@ namespace SurveyDataTool.App
             {
                 MessageBox.Show($"计算出错: {ex.Message}", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            DrawTraverse();
+        }
+        private void DrawTraverse()
+        {
+            if (currentResult == null || currentResult.PointResults.Count == 0) return;
+
+            var points = currentResult.PointResults.Select(p => new { p.PointName, p.X, p.Y }).ToList();
+
+            double minX = points.Min(p => p.X);
+            double maxX = points.Max(p => p.X);
+            double minY = points.Min(p => p.Y);
+            double maxY = points.Max(p => p.Y);
+
+            double rangeX = maxX - minX;
+            double rangeY = maxY - minY;
+            if (rangeX < 0.001) rangeX = 100;
+            if (rangeY < 0.001) rangeY = 100;
+
+            double scaleX = panel1.Width / rangeX;
+            double scaleY = panel1.Height / rangeY;
+            double scale = Math.Min(scaleX, scaleY) * 0.8f;
+
+            double offsetX = (panel1.Width - rangeX * scale) / 2 - minX * scale;
+            double offsetY = (panel1.Height - rangeY * scale) / 2 - minY * scale;
+
+            Bitmap bmp = new Bitmap(panel1.Width, panel1.Height);
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                g.Clear(Color.White);
+                Pen penLine = new Pen(Color.Black, 3);
+                Brush brushPoint = new SolidBrush(Color.Red);
+                Font font = new Font("宋体", 9);
+
+                for (int i = 0; i < points.Count - 1; i++)
+                {
+                    float x1 = (float)(points[i].X * scale + offsetX);
+                    float y1 = (float)(points[i].Y * scale + offsetY);
+                    float x2 = (float)(points[i + 1].X * scale + offsetX);
+                    float y2 = (float)(points[i + 1].Y * scale + offsetY);
+                    g.DrawLine(penLine, x1, y1, x2, y2);
+                }
+
+                foreach (var p in points)
+                {
+                    float x = (float)(p.X * scale + offsetX);
+                    float y = (float)(p.Y * scale + offsetY);
+                    g.FillEllipse(brushPoint, x - 3, y - 3, 6, 6);
+                    g.DrawString(p.PointName, font, Brushes.Black, x + 5, y - 5);
+                }
+            }
+
+            if (panel1.BackgroundImage != null)
+                panel1.BackgroundImage.Dispose();
+            panel1.BackgroundImage = bmp;
+            panel1.BackgroundImageLayout = ImageLayout.Stretch;
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -117,7 +172,7 @@ namespace SurveyDataTool.App
                 {
                     using (var sw = new StreamWriter(sfd.FileName))
                     {
-                        sw.WriteLine("点名,X(m),Y(m)");
+                        sw.WriteLine("点号,X(m),Y(m)");
                         foreach (var p in currentResult.PointResults)
                             sw.WriteLine($"{p.PointName},{p.X:F6},{p.Y:F6}");
                     }
@@ -154,6 +209,31 @@ namespace SurveyDataTool.App
                     MessageBox.Show("导出成功");
                 }
             }
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string selected = comboBox1.SelectedItem?.ToString();
+            currentEdges = new List<TraverseEdge>
+        {
+            new TraverseEdge { EdgeId = "E1", From = "P1", To = "P2", Length = 100, Angle = 90 },
+            new TraverseEdge { EdgeId = "E2", From = "P2", To = "P3", Length = 100, Angle = 90 },
+            new TraverseEdge { EdgeId = "E3", From = "P3", To = "P4", Length = 100, Angle = 90 },
+            new TraverseEdge { EdgeId = "E4", From = "P4", To = "P1", Length = 100, Angle = 90 }
+        };
+            startX = 0;
+            startY = 0;
+            startAzimuth = 0;
+
+            dataGridView1.DataSource = currentEdges.Select(e => new
+            {
+                e.EdgeId,
+                e.From,
+                e.To,
+                边长 = e.Length,
+                右角 = e.Angle
+            }).ToList();
+
         }
     }
 }

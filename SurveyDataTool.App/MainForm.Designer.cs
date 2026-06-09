@@ -31,6 +31,8 @@
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             tabPage2 = new TabPage();
+            label8 = new Label();
+            panel1 = new Panel();
             dataGridView2 = new DataGridView();
             label7 = new Label();
             textBox5 = new TextBox();
@@ -64,23 +66,24 @@
             tabControl1.Margin = new Padding(2);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(801, 869);
+            tabControl1.Size = new Size(1709, 1043);
             tabControl1.TabIndex = 0;
             // 
             // tabPage1
-            //
-            tabPage1.Location = new Point(4, 29);
+            // 
+            tabPage1.Location = new Point(4, 33);
             tabPage1.Margin = new Padding(2);
             tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(793, 832);
+            tabPage1.Padding = new Padding(4);
+            tabPage1.Size = new Size(1701, 1006);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "水准测量";
             tabPage1.UseVisualStyleBackColor = true;
-     
             // 
             // tabPage2
             // 
+            tabPage2.Controls.Add(label8);
+            tabPage2.Controls.Add(panel1);
             tabPage2.Controls.Add(dataGridView2);
             tabPage2.Controls.Add(label7);
             tabPage2.Controls.Add(textBox5);
@@ -101,26 +104,45 @@
             tabPage2.Controls.Add(button2);
             tabPage2.Controls.Add(button1);
             tabPage2.Location = new Point(4, 33);
+            tabPage2.Margin = new Padding(4);
             tabPage2.Name = "tabPage2";
-            tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(793, 832);
+            tabPage2.Padding = new Padding(4);
+            tabPage2.Size = new Size(1701, 1006);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "导线测量";
             tabPage2.UseVisualStyleBackColor = true;
             // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(970, 89);
+            label8.Name = "label8";
+            label8.Size = new Size(64, 24);
+            label8.TabIndex = 21;
+            label8.Text = "导线图";
+            // 
+            // panel1
+            // 
+            panel1.Location = new Point(970, 121);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(709, 852);
+            panel1.TabIndex = 20;
+            // 
             // dataGridView2
             // 
             dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView2.Location = new Point(20, 560);
+            dataGridView2.Location = new Point(24, 672);
+            dataGridView2.Margin = new Padding(4);
             dataGridView2.Name = "dataGridView2";
             dataGridView2.RowHeadersWidth = 62;
-            dataGridView2.Size = new Size(745, 251);
+            dataGridView2.Size = new Size(911, 301);
             dataGridView2.TabIndex = 19;
             // 
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(20, 533);
+            label7.Location = new Point(24, 640);
+            label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
             label7.Size = new Size(136, 24);
             label7.TabIndex = 18;
@@ -128,15 +150,17 @@
             // 
             // textBox5
             // 
-            textBox5.Location = new Point(126, 477);
+            textBox5.Location = new Point(154, 572);
+            textBox5.Margin = new Padding(4);
             textBox5.Name = "textBox5";
-            textBox5.Size = new Size(257, 30);
+            textBox5.Size = new Size(313, 30);
             textBox5.TabIndex = 17;
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(20, 480);
+            label6.Location = new Point(24, 576);
+            label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(100, 24);
             label6.TabIndex = 16;
@@ -144,15 +168,17 @@
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(513, 431);
+            textBox4.Location = new Point(627, 517);
+            textBox4.Margin = new Padding(4);
             textBox4.Name = "textBox4";
-            textBox4.Size = new Size(252, 30);
+            textBox4.Size = new Size(307, 30);
             textBox4.TabIndex = 15;
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(428, 434);
+            label5.Location = new Point(523, 521);
+            label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(64, 24);
             label5.TabIndex = 14;
@@ -160,15 +186,17 @@
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(126, 431);
+            textBox3.Location = new Point(154, 517);
+            textBox3.Margin = new Padding(4);
             textBox3.Name = "textBox3";
-            textBox3.Size = new Size(257, 30);
+            textBox3.Size = new Size(313, 30);
             textBox3.TabIndex = 13;
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(20, 434);
+            label4.Location = new Point(24, 521);
+            label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(100, 24);
             label4.TabIndex = 12;
@@ -176,15 +204,17 @@
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(513, 387);
+            textBox2.Location = new Point(627, 464);
+            textBox2.Margin = new Padding(4);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(252, 30);
+            textBox2.Size = new Size(307, 30);
             textBox2.TabIndex = 11;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(428, 390);
+            label3.Location = new Point(523, 468);
+            label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(64, 24);
             label3.TabIndex = 10;
@@ -192,15 +222,17 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(126, 387);
+            textBox1.Location = new Point(154, 464);
+            textBox1.Margin = new Padding(4);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(257, 30);
+            textBox1.Size = new Size(313, 30);
             textBox1.TabIndex = 9;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(20, 390);
+            label2.Location = new Point(24, 468);
+            label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(100, 24);
             label2.TabIndex = 8;
@@ -209,16 +241,18 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(20, 101);
+            dataGridView1.Location = new Point(24, 121);
+            dataGridView1.Margin = new Padding(4);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 62;
-            dataGridView1.Size = new Size(745, 263);
+            dataGridView1.Size = new Size(911, 316);
             dataGridView1.TabIndex = 7;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(20, 74);
+            label1.Location = new Point(24, 89);
+            label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(82, 24);
             label1.TabIndex = 6;
@@ -227,17 +261,21 @@
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(138, 24);
+            comboBox1.Items.AddRange(new object[] { "闭合导线样例" });
+            comboBox1.Location = new Point(169, 29);
+            comboBox1.Margin = new Padding(4);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(146, 32);
+            comboBox1.Size = new Size(178, 32);
             comboBox1.TabIndex = 5;
             comboBox1.Text = "闭合导线样例";
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // button4
             // 
-            button4.Location = new Point(653, 22);
+            button4.Location = new Point(798, 26);
+            button4.Margin = new Padding(4);
             button4.Name = "button4";
-            button4.Size = new Size(112, 34);
+            button4.Size = new Size(137, 41);
             button4.TabIndex = 4;
             button4.Text = "导出报告";
             button4.UseVisualStyleBackColor = true;
@@ -245,9 +283,10 @@
             // 
             // button3
             // 
-            button3.Location = new Point(535, 22);
+            button3.Location = new Point(654, 26);
+            button3.Margin = new Padding(4);
             button3.Name = "button3";
-            button3.Size = new Size(112, 34);
+            button3.Size = new Size(137, 41);
             button3.TabIndex = 3;
             button3.Text = "导出CSV";
             button3.UseVisualStyleBackColor = true;
@@ -255,9 +294,10 @@
             // 
             // button2
             // 
-            button2.Location = new Point(290, 22);
+            button2.Location = new Point(354, 26);
+            button2.Margin = new Padding(4);
             button2.Name = "button2";
-            button2.Size = new Size(112, 34);
+            button2.Size = new Size(137, 41);
             button2.TabIndex = 2;
             button2.Text = "计算";
             button2.UseVisualStyleBackColor = true;
@@ -265,9 +305,10 @@
             // 
             // button1
             // 
-            button1.Location = new Point(20, 22);
+            button1.Location = new Point(24, 26);
+            button1.Margin = new Padding(4);
             button1.Name = "button1";
-            button1.Size = new Size(112, 34);
+            button1.Size = new Size(137, 41);
             button1.TabIndex = 0;
             button1.Text = "导入CSV";
             button1.UseVisualStyleBackColor = true;
@@ -275,9 +316,9 @@
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(9F, 20F);
+            AutoScaleDimensions = new SizeF(11F, 24F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 867);
+            ClientSize = new Size(1707, 1040);
             Controls.Add(tabControl1);
             Margin = new Padding(2);
             Name = "MainForm";
@@ -317,5 +358,7 @@
         private TextBox textBox2;
         private Label label3;
         private TextBox textBox1;
+        private Label label8;
+        private Panel panel1;
     }
 }

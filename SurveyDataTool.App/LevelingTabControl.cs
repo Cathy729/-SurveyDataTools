@@ -1,8 +1,11 @@
 ﻿using System;
+using System.IO;
 using System.Data;
 using System.Windows.Forms;
 using SurveyDataTool.IO.Leveling;
-
+using SurveyDataTool.Core;
+using System.Linq;
+using System.Collections.Generic;
 namespace SurveyDataTool.App
 {
     public partial class LevelingTabControl : UserControl
@@ -11,6 +14,12 @@ namespace SurveyDataTool.App
         {
             InitializeComponent();
             InitializeCustomControls();
+
+            this.btnImportLeveling.Click += btnImportLeveling_Click;
+            this.btnCalculateLeveling.Click += btnCalculateLeveling_Click;
+            this.btnExportLevelingCsv.Click += btnExportLevelingCsv_Click;
+            this.btnExportLevelingReport.Click += btnExportLevelingReport_Click;
+            this.cmbSampleLeveling.SelectedIndexChanged += cmbSampleLeveling_SelectedIndexChanged;
         }
 
         private DataTable? _rawData;
@@ -27,7 +36,7 @@ namespace SurveyDataTool.App
             cmbSampleLeveling.Items.Add("附合水准样例");
             cmbSampleLeveling.Items.Add("闭合水准样例");
             cmbSampleLeveling.Items.Add("错误样例");
-            cmbSampleLeveling.SelectedIndex = 0;
+            cmbSampleLeveling.SelectedIndex = 0;  // 这行会触发 SelectedIndexChanged，自动加载数据
 
             // 初始化路线类型
             cmbRouteType.Items.Clear();
@@ -44,6 +53,25 @@ namespace SurveyDataTool.App
             // 设置只读文本框
             txtClosureError.ReadOnly = true;
             txtIsPass.ReadOnly = true;
+
+            // ========== 新增：清空所有表格 ==========
+            dgvRawLeveling.DataSource = null;
+            dgvRawLeveling.Rows.Clear();
+            dgvRawLeveling.Columns.Clear();
+
+            dgvResultLeveling.DataSource = null;
+            dgvResultLeveling.Rows.Clear();
+            dgvResultLeveling.Columns.Clear();
+
+            _rawData = null;
+            _lastResultTable = null;
+            _lastClosureError = 0;
+            _lastIsPass = false;
+            _lastWarnings.Clear();
+
+            txtClosureError.Text = "";
+            txtIsPass.Text = "";
+            // ====================================
         }
 
         // 导入按钮点击事件
@@ -52,76 +80,107 @@ namespace SurveyDataTool.App
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
                 ofd.Filter = "CSV文件|*.csv";
-                ofd.Title = "导入水准数据";
+                ofd.Title = "选择水准数据文件";
+                ofd.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     try
                     {
+                        // 读取CSV文件
                         _rawData = LevelingCsvReader.ReadCsv(ofd.FileName);
+
+                        // 校验数据
                         List<string> errors = LevelingCsvValidator.Validate(_rawData);
                         if (errors.Count > 0)
                         {
-                            MessageBox.Show("校验失败：\n" + string.Join("\n", errors), "错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show("数据校验失败：\n" + string.Join("\n", errors),
+                                "错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             return;
                         }
+
+                        // 显示到DataGridView
                         dgvRawLeveling.DataSource = _rawData;
-                        MessageBox.Show("导入成功！", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        MessageBox.Show($"导入成功！共读取 {_rawData.Rows.Count} 条数据",
+                            "提示", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show("导入失败：" + ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("导入失败：" + ex.Message,
+                            "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
         }
 
         // 样例数据选择
+        // 样例数据选择
         private void cmbSampleLeveling_SelectedIndexChanged(object? sender, EventArgs e)
         {
             string selected = cmbSampleLeveling.SelectedItem?.ToString() ?? "";
 
-            // 这里先用模拟数据，等A的算法写好后再替换
-            _rawData = CreateSampleData(selected);
-            dgvRawLeveling.DataSource = _rawData;
+            // 获取项目目录中的 CSV 文件路径
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string csvFilePath = "";
 
-            if (selected == "错误样例")
+            switch (selected)
             {
-                MessageBox.Show("这是一个错误样例，演示校验功能", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                case "附合水准样例":
+                    csvFilePath = Path.Combine(baseDirectory, "附合.csv");
+                    break;
+                case "闭合水准样例":
+                    csvFilePath = Path.Combine(baseDirectory, "闭合.csv");
+                    break;
+                case "错误样例":
+                    csvFilePath = Path.Combine(baseDirectory, "错误.csv");
+                    break;
+                default:
+                    return;
+            }
+
+            // 检查文件是否存在
+            if (!File.Exists(csvFilePath))
+            {
+                MessageBox.Show($"找不到样例文件：{csvFilePath}\n请确保文件放在程序运行目录下",
+                    "文件不存在", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                // 读取 CSV 文件
+                _rawData = LevelingCsvReader.ReadCsv(csvFilePath);
+
+                // 校验数据
+                List<string> errors = LevelingCsvValidator.Validate(_rawData);
+                if (errors.Count > 0 && selected != "错误样例")
+                {
+                    MessageBox.Show("数据校验失败：\n" + string.Join("\n", errors),
+                        "错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // 显示到表格
+                dgvRawLeveling.DataSource = _rawData;
+
+                if (selected == "错误样例")
+                {
+                    MessageBox.Show("这是一个错误样例，演示校验功能",
+                        "提示", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show($"已加载：{selected}",
+                        "提示", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("加载样例失败：" + ex.Message,
+                    "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        // 创建样例数据（临时，等A的算法完成后可删除）
-        private DataTable CreateSampleData(string sampleType)
-        {
-            DataTable dt = new DataTable();
-            dt.Columns.Add("segment_id");
-            dt.Columns.Add("from");
-            dt.Columns.Add("to");
-            dt.Columns.Add("dh");
-            dt.Columns.Add("dist_km");
-
-            if (sampleType == "附合水准样例")
-            {
-                dt.Rows.Add("1", "BM1", "A", "2.123", "1.2");
-                dt.Rows.Add("2", "A", "B", "-1.456", "1.5");
-                dt.Rows.Add("3", "B", "BM2", "3.234", "0.8");
-            }
-            else if (sampleType == "闭合水准样例")
-            {
-                dt.Rows.Add("1", "BM1", "A", "1.234", "1.0");
-                dt.Rows.Add("2", "A", "B", "-2.345", "1.0");
-                dt.Rows.Add("3", "B", "BM1", "1.111", "1.0");
-            }
-            else if (sampleType == "错误样例")
-            {
-                dt.Rows.Add("1", "BM1", "A", "abc", "1.2");  // dh不是数字
-                dt.Rows.Add("2", "", "B", "1.456", "1.5");   // from为空
-                dt.Rows.Add("3", "B", "BM2", "3.234", "");   // 空值
-            }
-
-            return dt;
-        }
-
         // 计算按钮点击事件
         private void btnCalculateLeveling_Click(object? sender, EventArgs e)
         {
@@ -141,9 +200,68 @@ namespace SurveyDataTool.App
 
             try
             {
-                // TODO: 等A的算法写好后，替换这里的模拟计算
-                // 临时模拟计算结果
-                SimulateCalculate();
+                // ========== 构建算法输入对象 ==========
+                var input = new LevelingInput
+                {
+                    Segments = new List<LevelingSegment>(),
+                    ControlPoints = new List<LevelingControlPoint>(),
+                    RouteType = cmbRouteType.SelectedItem?.ToString() == "附合" ? "affix" : "closed",
+                    CorrectionMethod = cmbCorrectionMode.SelectedItem?.ToString() == "按距离" ? "distance" : "station"
+                };
+
+                // 解析观测段数据
+                foreach (DataRow row in _rawData.Rows)
+                {
+                    var segment = new LevelingSegment
+                    {
+                        SegmentId = int.TryParse(row["segment_id"]?.ToString(), out int id) ? id : 0,
+                        From = row["from"]?.ToString() ?? "",
+                        To = row["to"]?.ToString() ?? "",
+                        Dh = double.TryParse(row["dh"]?.ToString(), out double dh) ? dh : 0,
+                        DistKm = double.TryParse(row["dist_km"]?.ToString(), out double dist) ? dist : 1.0  // 默认1km
+                    };
+                    input.Segments.Add(segment);
+                }
+
+                // 构建控制点（从原始数据中提取 BM1 和 BM2 的高程）
+                // 注意：这里需要你根据实际数据来设置，目前样例数据中 BM1 和 BM2 的高程是模拟的
+                // 更好的做法是单独导入一个控制点文件，这里先用硬编码示例
+                var controlPoints = new List<LevelingControlPoint>();
+
+                // 从第一行找起点（from）如果是 BM1 或 BM 开头
+                string firstPoint = input.Segments.First().From;
+                string lastPoint = input.Segments.Last().To;
+
+                if (firstPoint.StartsWith("BM"))
+                {
+                    // 起点高程需要用户输入，或者从单独文件读取
+                    // 这里先设置默认值，你需要添加 UI 控件让用户输入
+                    controlPoints.Add(new LevelingControlPoint { Point = firstPoint, H = 100.0 });
+                }
+                if (lastPoint.StartsWith("BM") && lastPoint != firstPoint)
+                {
+                    controlPoints.Add(new LevelingControlPoint { Point = lastPoint, H = 104.0 });
+                }
+                input.ControlPoints = controlPoints;
+
+                // 调用算法
+                var result = LevelingService.Calculate(input);
+
+                // 保存结果
+                _lastClosureError = result.ClosureError;
+                _lastIsPass = result.IsPass;
+                _lastWarnings = result.Warnings;
+
+                // 转换成果表为 DataTable 用于显示
+                _lastResultTable = new DataTable();
+                _lastResultTable.Columns.Add("点号");
+                _lastResultTable.Columns.Add("高程(m)");
+                _lastResultTable.Columns.Add("改正数(m)");
+
+                foreach (var row in result.ResultTable)
+                {
+                    _lastResultTable.Rows.Add(row.Point, row.AdjustedH, row.Correction);
+                }
 
                 // 显示结果
                 txtClosureError.Text = _lastClosureError.ToString("F4");
@@ -165,21 +283,7 @@ namespace SurveyDataTool.App
             }
         }
 
-        // 模拟计算（等A的算法写好后就删除这个方法）
-        private void SimulateCalculate()
-        {
-            _lastClosureError = 0.012;
-            _lastIsPass = true;
-            _lastWarnings = new List<string>();
 
-            _lastResultTable = new DataTable();
-            _lastResultTable.Columns.Add("点号");
-            _lastResultTable.Columns.Add("高程(m)");
-            _lastResultTable.Rows.Add("BM1", 100.000);
-            _lastResultTable.Rows.Add("A", 102.123);
-            _lastResultTable.Rows.Add("B", 100.667);
-            _lastResultTable.Rows.Add("BM2", 103.901);
-        }
 
         // 导出CSV按钮
         private void btnExportLevelingCsv_Click(object? sender, EventArgs e)

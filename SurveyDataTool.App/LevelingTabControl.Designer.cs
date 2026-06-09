@@ -53,7 +53,6 @@
             cmbSampleLeveling.Name = "cmbSampleLeveling";
             cmbSampleLeveling.Size = new Size(120, 28);
             cmbSampleLeveling.TabIndex = 1;
-            cmbSampleLeveling.SelectedIndexChanged += cmbSampleLeveling_SelectedIndexChanged;
             // 
             // btnCalculateLeveling
             // 
@@ -217,7 +216,6 @@
             ResumeLayout(false);
             PerformLayout();
         }
-
         // 控件声明
         private System.Windows.Forms.Button btnImportLeveling;
         private System.Windows.Forms.ComboBox cmbSampleLeveling;
@@ -230,6 +228,10 @@
         private System.Windows.Forms.ComboBox cmbCorrectionMode;
         private System.Windows.Forms.TextBox txtClosureError;
         private System.Windows.Forms.TextBox txtIsPass;
+        private TextBox txtStartH;
+        private TextBox txtEndH;
+        private Label lblStartH;
+        private Label lblEndH;
         private System.Windows.Forms.Label lblRouteType;
         private System.Windows.Forms.Label lblCorrectionMode;
         private System.Windows.Forms.Label lblClosureError;

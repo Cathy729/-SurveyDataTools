@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SurveyDataTool.Core\SurveyDataTool.Core.csproj" />
+    <ProjectReference Include="..\SurveyDataTool.IO\SurveyDataTool.IO.csproj" />
   </ItemGroup>
 
 </Project>

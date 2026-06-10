@@ -66,19 +66,15 @@ namespace SurveyDataTool.App
             {
                 currentResult = TraverseService.Calculate(currentEdges, startX, startY, startAzimuth);
 
-                // 显示角度闭合差
                 textBox1.Text = $"{currentResult.AngleClosureError:F2} 秒";
                 textBox2.Text = currentResult.AnglePass ? "合格" : "不合格";
 
-                // 显示坐标闭合差
                 textBox3.Text = $"{currentResult.Fp:F4} m";
                 textBox4.Text = currentResult.PositionPass ? "合格" : "不合格";
 
-                // 显示相对闭合差
                 double relative = currentResult.RelativeClosure;
                 textBox5.Text = relative > 0 ? $"1/{1 / relative:F0}" : "∞";
 
-                // 显示成果表
                 dataGridView2.DataSource = currentResult.PointResults.Select(p => new
                 {
                     点名 = p.PointName,
@@ -86,7 +82,6 @@ namespace SurveyDataTool.App
                     Y坐标 = p.Y.ToString("F6")
                 }).ToList();
 
-                // 显示警告
                 if (currentResult.Warnings.Any())
                 {
                     MessageBox.Show(string.Join("\n", currentResult.Warnings), "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -105,48 +100,136 @@ namespace SurveyDataTool.App
         {
             if (currentResult == null || currentResult.PointResults.Count == 0) return;
 
-            var points = currentResult.PointResults.Select(p => new { p.PointName, p.X, p.Y }).ToList();
+            var points = currentResult.PointResults;
+            int n = points.Count;
 
-            double minX = points.Min(p => p.X);
-            double maxX = points.Max(p => p.X);
-            double minY = points.Min(p => p.Y);
-            double maxY = points.Max(p => p.Y);
+            List<double> X = points.Select(p => p.X).ToList();
+            List<double> Y = points.Select(p => p.Y).ToList();
+
+            double minX = X.Min();
+            double maxX = X.Max();
+            double minY = Y.Min();
+            double maxY = Y.Max();
 
             double rangeX = maxX - minX;
             double rangeY = maxY - minY;
             if (rangeX < 0.001) rangeX = 100;
             if (rangeY < 0.001) rangeY = 100;
 
-            double scaleX = panel1.Width / rangeX;
-            double scaleY = panel1.Height / rangeY;
-            double scale = Math.Min(scaleX, scaleY) * 0.8f;
+            double paddingX = rangeX * 0.1;
+            double paddingY = rangeY * 0.1;
+            minX -= paddingX;
+            maxX += paddingX;
+            minY -= paddingY;
+            maxY += paddingY;
+            rangeX = maxX - minX;
+            rangeY = maxY - minY;
 
-            double offsetX = (panel1.Width - rangeX * scale) / 2 - minX * scale;
-            double offsetY = (panel1.Height - rangeY * scale) / 2 - minY * scale;
+            int marginLeft = 70;
+            int marginRight = 50;
+            int marginTop = 60;
+            int marginBottom = 80;
+
+            int drawWidth = panel1.Width - marginLeft - marginRight;
+            int drawHeight = panel1.Height - marginTop - marginBottom;
+
+            if (drawWidth <= 0) drawWidth = 100;
+            if (drawHeight <= 0) drawHeight = 100;
+
+            Func<double, double> mapX = (x) => marginLeft + (x - minX) / rangeX * drawWidth;
+            Func<double, double> mapY = (y) => marginTop + drawHeight - (y - minY) / rangeY * drawHeight;
 
             Bitmap bmp = new Bitmap(panel1.Width, panel1.Height);
             using (Graphics g = Graphics.FromImage(bmp))
             {
                 g.Clear(Color.White);
-                Pen penLine = new Pen(Color.Black, 3);
-                Brush brushPoint = new SolidBrush(Color.Red);
-                Font font = new Font("宋体", 9);
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-                for (int i = 0; i < points.Count - 1; i++)
+                using (Pen axisPen = new Pen(Color.Gray, 1))
                 {
-                    float x1 = (float)(points[i].X * scale + offsetX);
-                    float y1 = (float)(points[i].Y * scale + offsetY);
-                    float x2 = (float)(points[i + 1].X * scale + offsetX);
-                    float y2 = (float)(points[i + 1].Y * scale + offsetY);
-                    g.DrawLine(penLine, x1, y1, x2, y2);
+                    g.DrawLine(axisPen, marginLeft - 5, marginTop + drawHeight, marginLeft + drawWidth + 5, marginTop + drawHeight);
+                    g.DrawLine(axisPen, marginLeft - 5, marginTop - 5, marginLeft - 5, marginTop + drawHeight + 5);
                 }
 
-                foreach (var p in points)
+                using (Font axisFont = new Font("宋体", 8))
+                using (Brush axisBrush = new SolidBrush(Color.Black))
                 {
-                    float x = (float)(p.X * scale + offsetX);
-                    float y = (float)(p.Y * scale + offsetY);
-                    g.FillEllipse(brushPoint, x - 3, y - 3, 6, 6);
-                    g.DrawString(p.PointName, font, Brushes.Black, x + 5, y - 5);
+                    for (int i = 0; i <= 5; i++)
+                    {
+                        double x = minX + i * rangeX / 5;
+                        int screenX = (int)mapX(x);
+                        if (screenX >= marginLeft && screenX <= marginLeft + drawWidth)
+                        {
+                            g.DrawLine(Pens.Gray, screenX, marginTop + drawHeight - 3, screenX, marginTop + drawHeight + 3);
+                            g.DrawString(x.ToString("F1"), axisFont, axisBrush, screenX - 12, marginTop + drawHeight + 8);
+                        }
+                    }
+                    for (int i = 0; i <= 5; i++)
+                    {
+                        double y = minY + i * rangeY / 5;
+                        int screenY = (int)mapY(y);
+                        if (screenY >= marginTop && screenY <= marginTop + drawHeight)
+                        {
+                            g.DrawLine(Pens.Gray, marginLeft - 8, screenY, marginLeft - 3, screenY);
+                            g.DrawString(y.ToString("F1"), axisFont, axisBrush, marginLeft - 50, screenY - 6);
+                        }
+                    }
+                }
+
+                using (Font labelFont = new Font("宋体", 10, FontStyle.Bold))
+                {
+                    g.DrawString("X (m)", labelFont, Brushes.Black, marginLeft + drawWidth / 2 - 20, marginTop + drawHeight + 35);
+                    g.DrawString("Y (m)", labelFont, Brushes.Black, marginLeft - 50, marginTop + drawHeight / 2);
+                }
+
+                Point[] screenPoints = new Point[n];
+                for (int i = 0; i < n; i++)
+                    screenPoints[i] = new Point((int)mapX(X[i]), (int)mapY(Y[i]));
+
+                using (Pen linePen = new Pen(Color.Blue, 2))
+                {
+                    for (int i = 0; i < n - 1; i++)
+                        g.DrawLine(linePen, screenPoints[i], screenPoints[i + 1]);
+                }
+
+                using (Font pointFont = new Font("宋体", 8))
+                using (Brush normalBrush = new SolidBrush(Color.Black))
+                using (Brush startBrush = new SolidBrush(Color.Red))
+                {
+                    for (int i = 0; i < n; i++)
+                    {
+                        int x = screenPoints[i].X;
+                        int y = screenPoints[i].Y;
+
+                        if (x < 0 || x > panel1.Width || y < 0 || y > panel1.Height) continue;
+
+                        if (i == 0)
+                        {
+                            g.FillEllipse(startBrush, x - 5, y - 5, 10, 10);
+                            g.DrawString($"{points[i].PointName}(起)", pointFont, startBrush, x + 8, y - 8);
+                        }
+                        else
+                        {
+                            g.FillEllipse(normalBrush, x - 3, y - 3, 6, 6);
+                            g.DrawString(points[i].PointName, pointFont, Brushes.Black, x + 6, y - 6);
+                        }
+                        g.DrawString($"({X[i]:F1},{Y[i]:F1})", pointFont, Brushes.Gray, x + 6, y + 4);
+                    }
+                }
+
+                using (Font legendFont = new Font("宋体", 9))
+                {
+                    int legendX = marginLeft;
+                    int legendY = marginTop - 30;
+                    if (legendY < 5) legendY = 5;
+
+                    g.DrawString("图例：", legendFont, Brushes.Black, legendX, legendY);
+                    g.DrawLine(new Pen(Color.Blue, 2), legendX + 40, legendY + 6, legendX + 65, legendY + 6);
+                    g.DrawString("导线边", legendFont, Brushes.Black, legendX + 70, legendY);
+                    g.FillEllipse(Brushes.Black, legendX + 120, legendY + 3, 6, 6);
+                    g.DrawString("导线点", legendFont, Brushes.Black, legendX + 132, legendY);
+                    g.FillEllipse(Brushes.Red, legendX + 185, legendY + 2, 8, 8);
+                    g.DrawString("起点", legendFont, Brushes.Black, legendX + 198, legendY);
                 }
             }
 
